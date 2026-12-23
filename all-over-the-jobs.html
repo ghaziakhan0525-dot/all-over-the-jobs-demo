@@ -354,21 +354,40 @@ let x=DATA.find(function(d){return d.name===card.dataset.name});openDetail(x)})}
 applyLock();}
 function openDetail(x){
 if(!x)return;let c=(COLORS[x.group]||"#334155,#0f766e").split(",");
-document.getElementById("modalContent").innerHTML=
-'<div class="modal-hero" style="background:linear-gradient(135deg,'+c[0]+','+c[1]+')"><img class="jobpic" src="'+picURI(x,c)+'" alt="'+esc(x.name)+' picture"><div class="big">'+esc(x.icon)+'</div><h2>'+esc(x.name)+' Website</h2><p>'+esc(x.group)+' · '+REGIONS[region].label+' · '+REGIONS[region].cities+'</p></div>'+
-'<div class="modal-body"><h3>Sub-Categories</h3><p class="muted">Click a sub-category to see its sample service and price.</p><div class="subs">'+
+let hero='<div class="modal-hero" style="background:linear-gradient(135deg,'+c[0]+','+c[1]+')"><img class="jobpic" src="'+picURI(x,c)+'" alt="'+esc(x.name)+' picture"><div class="big">'+esc(x.icon)+'</div><h2>'+esc(x.name)+' Website</h2><p>'+esc(x.group)+' · '+REGIONS[region].label+' · '+REGIONS[region].cities+'</p></div>';
+if(!unlocked){
+document.getElementById("modalContent").innerHTML=hero+
+'<div class="modal-body"><h3>🔒 Locked Preview</h3><p class="muted">This is a preview only. Pay once, enter your unlock code, and the complete information for '+esc(x.name)+' will open: full description, all sub-categories, services and prices, features, requirements, how to apply, original job links, CV submission and contact.</p>'+
+'<h3>Software Price</h3><p class="bigprice">This software: '+softwarePrice(REGIONS[region])+' approx. ('+REGIONS[region].label+')</p><p class="muted">Pakistan: Rs '+Number(settings.price).toLocaleString()+' per software/category. Outside Pakistan: '+softwarePrices()+'.</p>'+
+'<p><button type="button" class="btn" id="previewUnlock">Pay &amp; Unlock Full Information</button> <a class="btn ghost" href="mailto:ghaziakhan0525@gmail.com?subject='+encodeURIComponent(x.name+" Website Order")+'">Order by Email</a></p></div>';
+document.getElementById("modal").classList.add("open");document.body.style.overflow="hidden";
+document.getElementById("previewUnlock").addEventListener("click",function(){closeModal();document.getElementById("purchase").scrollIntoView({behavior:"smooth"});var u=document.getElementById("unlockCode");if(u)u.focus();});
+return;}
+let rows=x.subs.map(function(s){return '<tr><td>'+esc(s.n)+'</td><td><b>'+money(s.p)+'</b></td></tr>'}).join("");
+let jobs=(typeof jobLinksHTML==="function")?jobLinksHTML(x.name):"";
+document.getElementById("modalContent").innerHTML=hero+
+'<div class="modal-body"><p class="tag">✅ Unlocked — Complete Information</p>'+
+'<h3>About '+esc(x.name)+'</h3><p>A complete professional '+esc(x.name.toLowerCase())+' website and job information pack for the '+esc(x.group)+' market in '+REGIONS[region].label+' ('+REGIONS[region].cities+'). Customers can explore every sub-category, compare sample services and prices, send an enquiry or booking, and job seekers can open original job pages and submit a CV by email.</p>'+
+'<h3>Sub-Categories</h3><p class="muted">Click a sub-category to see its sample service, price and job links.</p><div class="subs">'+
 x.subs.map(function(s,i){return '<button type="button" class="sub" data-i="'+i+'">'+esc(s.n)+'</button>'}).join("")+
 '</div><div class="subdetail" id="subDetail">Select a sub-category above.</div>'+
+'<h3>Services &amp; Sample Prices</h3><table style="width:100%;border-collapse:collapse"><tr><th style="text-align:left;padding:8px;border-bottom:2px solid #e2e8f0">Service</th><th style="text-align:left;padding:8px;border-bottom:2px solid #e2e8f0">Sample Price ('+REGIONS[region].label+')</th></tr>'+rows+'</table><p class="muted">Sample prices only — final price is confirmed with the business owner.</p>'+
 '<h3>Software Price</h3><p class="bigprice">This software: '+softwarePrice(REGIONS[region])+' approx. ('+REGIONS[region].label+')</p><p class="muted">Pakistan: Rs '+Number(settings.price).toLocaleString()+' per software/category. Outside Pakistan: '+softwarePrices()+'.</p>'+
-'<h3>Included in this website</h3><ul><li>Home, services, prices and gallery sections</li><li>Online booking / order enquiry form</li><li>Customer reviews and contact section</li><li>Admin panel demo</li><li>Mobile-friendly professional design</li></ul>'+
+'<h3>Features Included</h3><ul><li>Home, about, services, prices and gallery sections</li><li>All 8 sub-categories with sample services and prices</li><li>Online booking / order / enquiry form</li><li>Customer reviews, FAQ and contact section</li><li>Admin panel demo (admin / admin123)</li><li>Mobile-friendly professional design, works offline</li><li>USA / UAE / Australia region and currency selector</li></ul>'+
+'<h3>Requirements</h3><ul><li>Business name, logo and contact details</li><li>Your real services, prices and opening hours</li><li>Photos of your shop / work (or use the sample pictures)</li><li>Email or WhatsApp number for customer enquiries</li><li>For job applicants: updated CV, ID/passport copy if the employer asks, and relevant experience or certificates</li></ul>'+
+'<h3>How to Apply / Order</h3><ol><li>Choose your category and sub-category above.</li><li>Open an original job page below and apply there, or send your CV by email.</li><li>To order this website, email us with your business details.</li><li>Pay once (QR code in the purchase section), receive your unlock code, and full access opens.</li></ol>'+
+jobs+
+'<h3>Send Your CV</h3><p><a class="btn" href="mailto:ghaziakhan0525@gmail.com?subject='+encodeURIComponent("CV Submission - "+x.name)+"&body="+encodeURIComponent("Hello, I want to apply for "+x.name+" jobs. My CV is attached.")+'">Send CV by Email</a></p><p class="muted">Attach your CV file in your email app before sending.</p>'+
+'<h3>Contact</h3><p>Email: <a href="mailto:ghaziakhan0525@gmail.com">ghaziakhan0525@gmail.com</a> · Ghazia Web Studio · '+REGIONS[region].label+': '+REGIONS[region].cities+'</p>'+
 '<p><a class="btn" href="mailto:ghaziakhan0525@gmail.com?subject='+encodeURIComponent(x.name+" Website Order")+'">Order This Website by Email</a> '+
 '<a class="btn ghost" href="'+slug(x.name)+'/index.html">Open Folder Version</a></p>'+
-'<p class="muted">Sample demo data. Real saving, payments and multi-user accounts need a backend/database version.</p></div>';
+'<p class="muted">Sample demo data. Real saving, payments and multi-user accounts need a backend/database version. Job links open original external websites; no job or reply is guaranteed.</p></div>';
 document.getElementById("modal").classList.add("open");document.body.style.overflow="hidden";
-document.querySelectorAll(".sub").forEach(function(b){b.addEventListener("click",function(){
-document.querySelectorAll(".sub").forEach(function(o){o.classList.remove("on")});b.classList.add("on");
+document.querySelectorAll("#modalContent .sub[data-i]").forEach(function(b){b.addEventListener("click",function(){
+document.querySelectorAll("#modalContent .sub").forEach(function(o){o.classList.remove("on")});b.classList.add("on");
 let s=x.subs[Number(b.dataset.i)];
-document.getElementById("subDetail").innerHTML="<b>"+esc(s.n)+"</b><br>Sample price: <b>"+money(s.p)+"</b><br><span class='muted'>Final price is confirmed with the business owner.</span>"})});}
+document.getElementById("subDetail").innerHTML="<b>"+esc(s.n)+"</b><br>Sample price: <b>"+money(s.p)+"</b><br><span class='muted'>Final price is confirmed with the business owner.</span>"+((typeof jobLinksHTML==="function")?jobLinksHTML(x.name+" "+s.n):"")})});}
+/*AOTJ-FULL-DETAIL*/
 function closeModal(){document.getElementById("modal").classList.remove("open");document.body.style.overflow=""}
 document.getElementById("closeModal").addEventListener("click",closeModal);
 document.getElementById("modal").addEventListener("click",function(e){if(e.target.id==="modal")closeModal()});
@@ -382,7 +401,7 @@ document.querySelectorAll("[data-region]").forEach(function(b){b.addEventListene
 document.getElementById("unlockBtn").addEventListener("click",function(){
 let code=document.getElementById("unlockCode").value.trim();
 if(code===settings.code){unlocked=true;try{localStorage.setItem("aotj_unlocked","1")}catch(e){}
-document.getElementById("lockMsg").textContent="";applyLock();
+document.getElementById("lockMsg").textContent="";render();
 document.getElementById("categories").scrollIntoView({behavior:"smooth"});}
 else{document.getElementById("lockMsg").textContent="Incorrect unlock code. Please pay first, then use the code sent by the seller."}});
 document.getElementById("unlockCode").addEventListener("keydown",function(e){if(e.key==="Enter")document.getElementById("unlockBtn").click()});
@@ -434,7 +453,7 @@ function jobLinksHTML(term){var q=encodeURIComponent(term);return '<h4>Jobs for 
 '<p><a class="btn" href="mailto:ghaziakhan0525@gmail.com?subject='+encodeURIComponent('CV Submission - '+term)+'&body='+encodeURIComponent('Hello, I want to apply for '+term+' jobs. My CV is attached.')+'">Send CV by Email</a></p><p class="muted">Attach your CV file in your email app before sending.</p>';}
 
 // related categories inside detail modal
-(function(){var orig=openDetail;openDetail=function(x){orig(x);var body=document.querySelector('#modalContent .modal-body');if(!body)return;
+(function(){var orig=openDetail;openDetail=function(x){orig(x);if(typeof unlocked!=='undefined'&&!unlocked)return;var body=document.querySelector('#modalContent .modal-body');if(!body)return;
 var rel=(x.name==='Fashion')?["Gents clothing store", "Ladies clothing store", "Fabric store", "Boutique", "Tailor shop", "Shoe store", "Cosmetics shop", "Jewellery shop", "Perfume and attar shop", "Bed sheets and home textiles shop"]:DATA.filter(function(d){return d.group===x.group&&d.name!==x.name}).slice(0,8).map(function(d){return d.name});
 var div=document.createElement('div');div.innerHTML='<h3>Related Categories</h3><p class="muted">Click a related category to see its job links and CV option.</p><div class="subs">'+rel.map(function(n){return '<button type="button" class="sub relcat" data-n="'+esc(n)+'">'+esc(n)+'</button>'}).join('')+'</div><div class="subdetail" id="relDetail">Select a related category above.</div>';
 body.insertBefore(div,body.children[3]||null);
@@ -505,7 +524,7 @@ el.querySelectorAll('.favopen').forEach(function(b){b.addEventListener('click',f
 el.querySelectorAll('.favdel').forEach(function(b){b.addEventListener('click',function(){setFavs(getFavs().filter(function(n){return n!==b.dataset.n}))})})}
 renderFavs();
 // Add favorite + share buttons inside detail modal
-if(typeof openDetail==='function'){var prevOpen=openDetail;openDetail=function(x){prevOpen(x);var body=document.querySelector('#modalContent .modal-body');if(!body||!x)return;
+if(typeof openDetail==='function'){var prevOpen=openDetail;openDetail=function(x){prevOpen(x);if(typeof unlocked!=='undefined'&&!unlocked)return;var body=document.querySelector('#modalContent .modal-body');if(!body||!x)return;
 var div=document.createElement('div');var favs=getFavs(),isFav=favs.indexOf(x.name)>=0;
 div.innerHTML='<p><button type="button" class="btn" id="favToggle">'+(isFav?'❤️ Saved Favorite':'🤍 Save Favorite')+'</button> <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('All Over The Jobs — '+x.name+' website and jobs: '+location.href)+'">Share on WhatsApp</a></p>';
 body.appendChild(div);div.querySelector('#favToggle').addEventListener('click',function(){var f=getFavs();if(f.indexOf(x.name)>=0)f=f.filter(function(n){return n!==x.name});else f.push(x.name);setFavs(f);this.textContent=f.indexOf(x.name)>=0?'❤️ Saved Favorite':'🤍 Save Favorite'})}}
