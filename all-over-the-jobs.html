@@ -102,6 +102,38 @@ body.dark details.tip{background:#1e293b;color:#e2e8f0;border-color:#475569}
 .favitem{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1.5px solid #e2e8f0;border-radius:14px;padding:12px;margin:9px 0}
 .share-row{display:flex;gap:10px;flex-wrap:wrap}.dark-toggle{background:#f5c518;border:0;border-radius:999px;padding:10px 15px;font-weight:900;cursor:pointer}
 @media(prefers-reduced-motion:reduce){.trend-card{animation:none}.reveal{transition:none;opacity:1;transform:none}}
+
+/*AOTJ-PRO-UX-V1*/
+:root{--pro-navy:#081426;--pro-gold:#f5c518;--pro-teal:#0f766e;--pro-ink:#0f172a;--pro-muted:#64748b;--pro-card:#fff;--pro-ring:#f59e0b}
+html{scroll-padding-top:96px}body{padding-bottom:0}
+:focus-visible{outline:3px solid var(--pro-ring)!important;outline-offset:3px;border-radius:8px}
+.skip-link{position:fixed;left:12px;top:-60px;z-index:999;background:#fff;color:#111827;padding:10px 16px;border-radius:10px;font-weight:900;box-shadow:0 10px 30px #0005;transition:top .2s}.skip-link:focus{top:12px}
+.card,.tool-card,.panel,.block{transition:transform .25s ease,box-shadow .25s ease}.card:hover{transform:translateY(-4px);box-shadow:0 22px 45px #0f172a22}
+.chip,.btn,button,a{transition:transform .18s ease,background .18s ease,color .18s ease,box-shadow .18s ease}
+.pro-trust{max-width:1240px;margin:-28px auto 8px;padding:0 20px;position:relative;z-index:5}
+.pro-trust-in{background:rgba(255,255,255,.96);backdrop-filter:blur(14px);border:1px solid #e2e8f0;border-radius:22px;box-shadow:0 24px 55px #0f172a24;display:grid;grid-template-columns:repeat(5,1fr);overflow:hidden}
+.pro-badge{padding:18px 14px;text-align:center;border-right:1px solid #eef2f7}.pro-badge:last-child{border-right:0}.pro-badge b{display:block;font-size:16px}.pro-badge span{font-size:13px;color:var(--pro-muted)}.pro-badge i{font-style:normal;font-size:24px;display:block;margin-bottom:4px}
+.pro-helpbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}.pro-popular{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.pro-popular span{font-weight:800;color:var(--pro-muted);font-size:14px}
+.pro-pop{border:1px solid #e2e8f0;background:#fff;border-radius:999px;padding:7px 12px;cursor:pointer;font-weight:750}.pro-pop:hover{border-color:var(--pro-gold);background:#fffbeb}
+.pro-tools{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-left:auto}.pro-tools select,.pro-tools button{border:1px solid #cbd5e1;background:#fff;border-radius:11px;padding:10px 12px;font-weight:750;cursor:pointer}
+#q{border-radius:14px!important;box-shadow:0 8px 24px #0f172a12}
+.pro-section{max-width:1240px;margin:auto;padding:34px 20px}.pro-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.pro-card{background:var(--pro-card);border:1px solid #e2e8f0;border-radius:22px;padding:24px;box-shadow:0 16px 38px #0f172a14}.pro-card h3{margin-top:0}.pro-stars{color:#f59e0b;letter-spacing:2px}.pro-sample{display:inline-block;background:#fef3c7;color:#92400e;border-radius:999px;padding:3px 10px;font-size:12px;font-weight:900;text-transform:uppercase;letter-spacing:.6px}
+.pro-faq details{background:#fff;border:1px solid #e2e8f0;border-radius:16px;padding:16px 18px;margin:10px 0;box-shadow:0 8px 22px #0f172a0d}.pro-faq summary{cursor:pointer;font-weight:900}.pro-faq p{color:#475569}
+.pro-contact{background:linear-gradient(135deg,#081426,#12325e 60%,#7c2d12);color:#fff;border-radius:28px;padding:34px;display:grid;grid-template-columns:1.3fr .7fr;gap:22px;align-items:center;box-shadow:0 28px 60px #0f172a33}.pro-contact a{color:#fde68a;font-weight:900}
+.pro-fab{position:fixed;right:18px;bottom:22px;z-index:90;border:0;border-radius:999px;background:linear-gradient(135deg,#f5c518,#f97316);color:#111827;font-weight:950;padding:14px 18px;box-shadow:0 18px 38px #92400e55;cursor:pointer}
+.pro-modal{position:fixed;inset:0;z-index:200;background:rgba(2,6,23,.72);backdrop-filter:blur(8px);display:none;place-items:center;padding:18px}.pro-modal.open{display:grid}
+.pro-dialog{background:#fff;max-width:620px;width:100%;border-radius:28px;padding:30px;box-shadow:0 35px 90px #0008;animation:proPop .28s ease}.pro-dialog h2{margin-top:0;font-size:32px}.pro-steps{display:grid;gap:14px;margin:22px 0}.pro-step{display:flex;gap:14px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:18px;padding:16px}.pro-num{flex:0 0 38px;height:38px;border-radius:50%;background:#f5c518;display:grid;place-items:center;font-weight:950}
+@keyframes proPop{from{opacity:0;transform:translateY(14px) scale(.98)}to{opacity:1;transform:none}}
+.pro-loader{position:fixed;inset:0;z-index:300;background:linear-gradient(135deg,#081426,#111827);color:#fff;display:grid;place-items:center;transition:opacity .35s ease}.pro-loader.hide{opacity:0;pointer-events:none}.pro-loader-in{text-align:center}.pro-globe{font-size:58px;animation:proFloat 1.2s ease-in-out infinite alternate}.pro-bar{width:220px;height:8px;background:#ffffff2b;border-radius:99px;overflow:hidden;margin:18px auto}.pro-bar i{display:block;height:100%;width:45%;background:#f5c518;border-radius:99px;animation:proLoad 1s ease-in-out infinite alternate}
+@keyframes proFloat{from{transform:translateY(0) rotate(-4deg)}to{transform:translateY(-10px) rotate(4deg)}}@keyframes proLoad{from{transform:translateX(-30%)}to{transform:translateX(150%)}}
+.pro-toast{position:fixed;left:50%;bottom:96px;transform:translate(-50%,20px);z-index:210;background:#0f172a;color:#fff;padding:13px 18px;border-radius:999px;font-weight:850;box-shadow:0 18px 40px #0006;opacity:0;pointer-events:none;transition:.25s}.pro-toast.show{opacity:1;transform:translate(-50%,0)}
+.mobile-nav{display:none}
+@media(max-width:900px){.pro-trust-in{grid-template-columns:repeat(2,1fr)}.pro-badge{border-bottom:1px solid #eef2f7}.pro-grid{grid-template-columns:1fr}.pro-contact{grid-template-columns:1fr;padding:24px}body{padding-bottom:82px}.pro-fab{bottom:92px}
+.mobile-nav{position:fixed;left:10px;right:10px;bottom:10px;z-index:95;background:rgba(8,20,38,.97);backdrop-filter:blur(14px);border:1px solid #ffffff2b;border-radius:22px;box-shadow:0 22px 50px #0008;display:grid;grid-template-columns:repeat(5,1fr);padding:8px}
+.mobile-nav a{color:#e2e8f0;text-decoration:none;text-align:center;font-size:11px;font-weight:850;padding:7px 2px;border-radius:14px}.mobile-nav a span{display:block;font-size:20px;line-height:1.15}.mobile-nav a:active,.mobile-nav a:focus{background:#f5c518;color:#111827}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+body.dark .pro-card,body.dark .pro-faq details,body.dark .pro-dialog{background:#111827;color:#f8fafc;border-color:#334155}body.dark .pro-step{background:#0f172a;border-color:#334155}body.dark .pro-trust-in{background:#111827;border-color:#334155;color:#f8fafc}
 </style></head><body>
 <div class="topbar">Need a website for your business? Email <a href="mailto:ghaziakhan0525@gmail.com?subject=Website%20Order%20Enquiry">ghaziakhan0525@gmail.com</a></div>
 <header class="site"><div class="nav">
@@ -461,6 +493,105 @@ $('shareEmail').href='mailto:?subject='+encodeURIComponent('All Over The Jobs')+
 $('copyLink').addEventListener('click',function(){var done=function(){$('copyMsg').textContent='Link copied.'};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(location.href).then(done,function(){$('copyMsg').textContent=location.href});else $('copyMsg').textContent=location.href});
 // Reveal animations
 if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('show')})},{threshold:.08});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)})}else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('show')})}
+})();
+</script>
+<!--AOTJ-PRO-UX-V1-->
+<a class="skip-link" href="#categories">Skip to categories</a>
+<div class="pro-loader" id="proLoader" role="status" aria-label="Loading All Over The Jobs"><div class="pro-loader-in"><div class="pro-globe" aria-hidden="true">🌍</div><b>All Over The Jobs</b><div class="pro-bar"><i></i></div><span>Loading 85 business demos…</span></div></div>
+<div class="pro-modal" id="proOnboard" role="dialog" aria-modal="true" aria-labelledby="proOnboardTitle"><div class="pro-dialog">
+<span class="pro-sample">Welcome</span><h2 id="proOnboardTitle">Find a business website or job in 3 easy steps</h2>
+<div class="pro-steps">
+<div class="pro-step"><span class="pro-num">1</span><div><b>Choose your country</b><br>USA, UAE or Australia — prices and cities update for you.</div></div>
+<div class="pro-step"><span class="pro-num">2</span><div><b>Search or tap a category</b><br>85 clear business demos with related pictures and sub-categories.</div></div>
+<div class="pro-step"><span class="pro-num">3</span><div><b>Pay first, then unlock</b><br>Scan the QR, email the seller, and use your unlock code. Or open original job pages and send your CV by email.</div></div>
+</div>
+<p><button class="btn" id="proStart" type="button">Start Exploring</button> <button class="btn ghost" id="proLater" type="button">Maybe Later</button></p>
+<p class="muted">Demo code for checking: <b>GK2026</b>. Sample prices and sample feedback are clearly labelled.</p>
+</div></div>
+<button class="pro-fab" id="proHelp" type="button" title="Open quick help guide" aria-label="Open quick help guide">? Help</button>
+<div class="pro-toast" id="proToast" role="status" aria-live="polite"></div>
+<nav class="mobile-nav" aria-label="Mobile quick navigation">
+<a href="#top"><span>🏠</span>Home</a><a href="#categories"><span>▦</span>Categories</a><a href="#jobsByCountry"><span>💼</span>Jobs</a><a href="#smartTools"><span>✨</span>Tools</a><a href="#sendCv"><span>📄</span>Send CV</a>
+</nav>
+<template id="proTrustTpl"><div class="pro-trust" aria-label="Why people trust All Over The Jobs"><div class="pro-trust-in">
+<div class="pro-badge"><i>🌍</i><b>3 Countries</b><span>USA · UAE · Australia</span></div>
+<div class="pro-badge"><i>▦</i><b>85 Demos</b><span>Clear categories & folders</span></div>
+<div class="pro-badge"><i>🔒</i><b>Payment First</b><span>QR + unlock code</span></div>
+<div class="pro-badge"><i>💼</i><b>Original Job Pages</b><span>Indeed · Bayt · SEEK</span></div>
+<div class="pro-badge"><i>✉️</i><b>Email Support</b><span>Direct seller contact</span></div>
+</div></div></template>
+<template id="proExtraTpl">
+<section class="pro-section" id="proReviews" aria-labelledby="proReviewsTitle"><div class="sec-head"><h2 id="proReviewsTitle">What Visitors Like</h2><p><span class="pro-sample">Sample feedback</span> Demo testimonials shown for design preview — not real customer reviews.</p></div>
+<div class="pro-grid">
+<article class="pro-card"><div class="pro-stars" aria-label="5 out of 5 stars">★★★★★</div><p>“The country selector made prices easy to understand before I contacted the seller.”</p><b>Sample visitor — Dubai, UAE</b></article>
+<article class="pro-card"><div class="pro-stars" aria-label="5 out of 5 stars">★★★★★</div><p>“I found the clinic demo, job links and CV option without getting lost.”</p><b>Sample visitor — Houston, USA</b></article>
+<article class="pro-card"><div class="pro-stars" aria-label="5 out of 5 stars">★★★★★</div><p>“Pictures match each business, so choosing a category feels quick and clear.”</p><b>Sample visitor — Sydney, Australia</b></article>
+</div></section>
+<section class="pro-section pro-faq" id="proFaq" aria-labelledby="proFaqTitle"><div class="sec-head"><h2 id="proFaqTitle">Frequently Asked Questions</h2><p>Simple answers before you buy or apply.</p></div>
+<details><summary>How do I unlock all categories?</summary><p>Pay first using the QR/contact details, email the seller, then enter the unlock code you receive. For demo checking, use GK2026.</p></details>
+<details><summary>What is the price?</summary><p>Rs 10,000 per software in Pakistan. Approximate outside prices: USA $36, UAE AED 131, Australia A$54 per software.</p></details>
+<details><summary>Are the jobs real?</summary><p>Jobs by Country links open original external job websites such as Indeed, LinkedIn, Bayt and SEEK. The 85 category demos and sample services inside this site are demos, not job postings.</p></details>
+<details><summary>How do I send my CV?</summary><p>Use Send Your CV. Your email app opens with the message ready — attach your CV file there before sending.</p></details>
+<details><summary>Can this become my real business website?</summary><p>Yes. Email the seller with your business name, city, services and photos. Real online payment, saved CVs and multi-user accounts need a backend/database version.</p></details>
+</section>
+<section class="pro-section" id="proContact"><div class="pro-contact"><div><h2>Need help choosing?</h2><p>Tell us your country, business type and what you want. We reply by email with the right demo and next step.</p></div><div><p><a class="btn" href="mailto:ghaziakhan0525@gmail.com?subject=All%20Over%20The%20Jobs%20Help">Email Ghazia Web Studio</a></p><p>ghaziakhan0525@gmail.com</p></div></div></section>
+</template>
+
+<script>
+/*AOTJ-PRO-UX-V1*/
+(function(){
+function $(id){return document.getElementById(id)}
+function toast(msg){var t=$('proToast');if(!t)return;t.textContent=msg;t.classList.add('show');setTimeout(function(){t.classList.remove('show')},2600)}
+window.addEventListener('load',function(){setTimeout(function(){var l=$('proLoader');if(l)l.classList.add('hide')},450)});
+setTimeout(function(){var l=$('proLoader');if(l)l.classList.add('hide')},1800);
+// Trust strip after hero
+var hero=document.querySelector('.hero'),tpl=$('proTrustTpl');
+if(hero&&tpl)hero.insertAdjacentElement('afterend',tpl.content.firstElementChild);
+// Extra sections before footer
+var foot=document.querySelector('footer'),extra=$('proExtraTpl');
+if(foot&&extra)foot.insertAdjacentElement('beforebegin',extra.content);
+// Nav additions
+var nav=document.querySelector('.navlinks');
+if(nav&&!nav.querySelector('[href="#proFaq"]')){var a=document.createElement('a');a.href='#proFaq';a.textContent='FAQ';a.title='Frequently asked questions';nav.appendChild(a)}
+// Accessibility + tooltips
+var q=$('q');
+if(q){q.setAttribute('aria-label','Search 85 business categories');q.setAttribute('autocomplete','off');q.title='Type a business name, for example clinic, bakery or fabric'}
+var rc=$('resultCount');if(rc)rc.setAttribute('aria-live','polite');
+document.querySelectorAll('a[target="_blank"]').forEach(function(a){a.rel='noopener noreferrer';if(!a.title)a.title='Opens the original website in a new tab'});
+document.querySelectorAll('input,select,textarea').forEach(function(el){if(!el.getAttribute('aria-label')&&el.placeholder)el.setAttribute('aria-label',el.placeholder)});
+// Search suggestions + popular + sort/clear
+if(q&&typeof DATA!=='undefined'){
+ var dl=document.createElement('datalist');dl.id='proSuggestions';
+ dl.innerHTML=DATA.map(function(x){return '<option value="'+x.name.replace(/"/g,'&quot;')+'">'+x.group+'</option>'}).join('')+
+ ['Clinic','Restaurant','Fashion','School','Solar installer','Fabric store','Gym','Hotel and guest house'].map(function(n){return '<option value="'+n+'">Popular</option>'}).join('');
+ q.setAttribute('list','proSuggestions');q.insertAdjacentElement('afterend',dl);
+ var bar=document.createElement('div');bar.className='pro-helpbar';
+ bar.innerHTML='<div class="pro-popular"><span>Popular:</span>'+['Clinic','Restaurant','Fashion','School','Solar','Fabric'].map(function(n){return '<button type="button" class="pro-pop" data-pro-search="'+n+'" title="Search '+n+'">'+n+'</button>'}).join('')+'</div>'+
+ '<div class="pro-tools"><label for="proSort"><b>Sort</b></label><select id="proSort" title="Sort categories"><option value="default">Recommended</option><option value="az">Name A–Z</option><option value="za">Name Z–A</option><option value="group">Group</option></select><button type="button" id="proClear" title="Clear search and filters">Clear</button></div>';
+ var toolbar=$('toolbar');if(toolbar)toolbar.appendChild(bar);
+ bar.querySelectorAll('[data-pro-search]').forEach(function(b){b.addEventListener('click',function(){q.value=b.dataset.proSearch;q.dispatchEvent(new Event('input',{bubbles:true}));toast('Showing results for '+b.dataset.proSearch)})});
+ var sort=$('proSort');
+ function applySort(){var grid=$('grid');if(!grid)return;var cards=Array.from(grid.children);var mode=sort.value;
+  if(mode==='az')cards.sort(function(a,b){return (a.dataset.name||'').localeCompare(b.dataset.name||'')});
+  if(mode==='za')cards.sort(function(a,b){return (b.dataset.name||'').localeCompare(a.dataset.name||'')});
+  if(mode==='group')cards.sort(function(a,b){return a.textContent.localeCompare(b.textContent)});
+  cards.forEach(function(c){grid.appendChild(c)})}
+ if(sort)sort.addEventListener('change',function(){applySort();toast('Categories sorted')});
+ var grid=$('grid');if(grid&&window.MutationObserver){var mo=new MutationObserver(function(){if(sort&&sort.value!=='default')applySort()});mo.observe(grid,{childList:true})}
+ var clear=$('proClear');if(clear)clear.addEventListener('click',function(){q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));var all=document.querySelector('.chip[data-g="All"]');if(all)all.click();if(sort)sort.value='default';toast('Search cleared')});
+}
+// Onboarding / help
+var modal=$('proOnboard'),lastFocus=null;
+function openHelp(){lastFocus=document.activeElement;modal.classList.add('open');var b=$('proStart');if(b)b.focus()}
+function closeHelp(){modal.classList.remove('open');try{localStorage.setItem('aotj_onboarded','1')}catch(e){}if(lastFocus)lastFocus.focus()}
+var help=$('proHelp');if(help)help.addEventListener('click',openHelp);
+var start=$('proStart');if(start)start.addEventListener('click',function(){closeHelp();var c=$('categories');if(c)c.scrollIntoView({behavior:'smooth'})});
+var later=$('proLater');if(later)later.addEventListener('click',closeHelp);
+if(modal)modal.addEventListener('click',function(e){if(e.target===modal)closeHelp()});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&modal&&modal.classList.contains('open'))closeHelp()});
+try{if(!localStorage.getItem('aotj_onboarded'))setTimeout(openHelp,900)}catch(e){}
+// Friendly loading feedback on major actions
+['unlockBtn','quizBtn','salBtn','cvDownload'].forEach(function(id){var b=$(id);if(!b)return;b.addEventListener('click',function(){var old=b.textContent;b.textContent='Please wait…';b.disabled=true;setTimeout(function(){b.textContent=old;b.disabled=false},650)})});
 })();
 </script>
 </body></html>
