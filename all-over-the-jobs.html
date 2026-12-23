@@ -77,6 +77,31 @@ footer a{color:#f5c518;text-decoration:none}footer h4{color:#fff;margin:0 0 12px
 @media(max-width:900px){.hero-in{grid-template-columns:1fr;padding-top:38px}.stats-in{grid-template-columns:repeat(2,1fr)}.foot{grid-template-columns:1fr}.toolbar{top:0;position:static}.cv-grid{grid-template-columns:1fr}.navlinks{display:none}}
 @media(prefers-reduced-motion:reduce){.orbit-ring,.job-badge{animation:none!important}}
 .pic{height:150px;overflow:hidden;position:relative}.pic img{width:100%;height:100%;object-fit:cover;display:block;animation:picMove 9s ease-in-out infinite alternate}.card:hover .pic img{animation-duration:2.5s;transform:scale(1.12)}@keyframes picMove{from{transform:scale(1.02) translateX(-6px)}to{transform:scale(1.14) translateX(6px) translateY(-4px)}}.modal-hero img.jobpic{width:100%;max-height:300px;object-fit:cover;border-radius:18px;animation:picMove 10s ease-in-out infinite alternate}.lockbadge{position:absolute;top:10px;right:10px;background:#f5c518;color:#111;font-weight:900;border-radius:999px;padding:5px 11px;font-size:12px;z-index:2}
+
+/* AOTJ inventive upgrade */
+body{transition:background .3s,color .3s}body.dark{background:#070d22;color:#e2e8f0}
+body.dark .panel,body.dark .card,body.dark .country,body.dark .price-card,body.dark .toolbar,body.dark .modal-box,body.dark .stats{background:#0f172a;color:#e2e8f0;border-color:#334155}
+body.dark .sec-head p,body.dark .card p,body.dark .muted,body.dark .stat span{color:#94a3b8}
+body.dark input,body.dark select,body.dark textarea{background:#020617;color:#f8fafc;border-color:#475569}
+body.dark .chip,body.dark .sub,body.dark .job-link{background:#1e293b;color:#e2e8f0;border-color:#475569}
+body.dark .purchase{background:linear-gradient(180deg,#422006,#0f172a)}
+.tool-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+.tool-card{background:#fff;border:1px solid #e2e8f0;border-radius:22px;padding:24px;box-shadow:0 14px 36px #0f172a12}
+body.dark .tool-card{background:#0f172a;border-color:#334155}
+.tool-card h3{margin-top:0;font-size:24px}.tool-card label{font-weight:800;display:grid;gap:7px;margin:12px 0}
+.resultbox{background:#fffbeb;border:1.5px solid #f5c518;border-radius:16px;padding:16px;margin-top:14px;color:#111827}
+body.dark .resultbox{background:#1e293b;color:#f8fafc}
+.trend{display:flex;gap:12px;overflow-x:auto;padding:6px 2px 16px;scroll-snap-type:x mandatory}
+.trend-card{min-width:220px;scroll-snap-align:start;background:linear-gradient(135deg,#111827,#7c2d12);color:#fff;border-radius:20px;padding:20px;cursor:pointer;border:0;text-align:left;animation:floaty 4s ease-in-out infinite alternate}
+.trend-card b{font-size:20px;display:block}.trend-card span{color:#fde68a;font-weight:800}
+@keyframes floaty{from{transform:translateY(0)}to{transform:translateY(-7px)}}
+.reveal{opacity:0;transform:translateY(24px);transition:.7s}.reveal.show{opacity:1;transform:none}
+.compare{width:100%;border-collapse:collapse;overflow:hidden}.compare th,.compare td{padding:13px;border-bottom:1px solid #e2e8f0;text-align:left}.compare th{background:#111827;color:#f5c518}
+details.tip{border:1.5px solid #e2e8f0;border-radius:14px;padding:14px 16px;margin:10px 0;background:#f8fafc;color:#0f172a}details.tip summary{font-weight:900;cursor:pointer}
+body.dark details.tip{background:#1e293b;color:#e2e8f0;border-color:#475569}
+.favitem{display:flex;justify-content:space-between;gap:10px;align-items:center;border:1.5px solid #e2e8f0;border-radius:14px;padding:12px;margin:9px 0}
+.share-row{display:flex;gap:10px;flex-wrap:wrap}.dark-toggle{background:#f5c518;border:0;border-radius:999px;padding:10px 15px;font-weight:900;cursor:pointer}
+@media(prefers-reduced-motion:reduce){.trend-card{animation:none}.reveal{transition:none;opacity:1;transform:none}}
 </style></head><body>
 <div class="topbar">Need a website for your business? Email <a href="mailto:ghaziakhan0525@gmail.com?subject=Website%20Order%20Enquiry">ghaziakhan0525@gmail.com</a></div>
 <header class="site"><div class="nav">
@@ -124,6 +149,55 @@ footer a{color:#f5c518;text-decoration:none}footer h4{color:#fff;margin:0 0 12px
 <div class="grid" id="grid"></div><p id="empty" class="hidden">No business found. Please try another name.</p>
 </section>
 
+
+<section class="block reveal" id="smartTools"><div class="sec-head"><h2>✨ Smart Job Tools</h2><p>New inventions to find work faster: AI-style job finder, salary calculator, CV builder, trending jobs and country comparison.</p></div>
+<div class="trend" id="trendingJobs" aria-label="Trending jobs"></div>
+<div class="tool-grid">
+<div class="tool-card" id="aiQuiz"><h3>🤖 AI Job Finder Quiz</h3><p class="muted">Answer 4 quick questions. We match your interests to the best categories.</p>
+<label>What do you enjoy most?<select id="qInterest"><option value="Food">Cooking & food</option><option value="Fashion">Style & beauty</option><option value="Health">Helping people stay healthy</option><option value="Education">Teaching & learning</option><option value="Property">Homes & buildings</option><option value="Repair and Services">Fixing & technical work</option><option value="Retail and Trade">Selling & business</option><option value="Travel and Events">Travel & events</option><option value="Other Businesses">Fitness, media & services</option></select></label>
+<label>Your strongest skill<select id="qSkill"><option value="people">Talking with people</option><option value="hands">Working with my hands</option><option value="computer">Computer & online work</option><option value="creative">Creative design</option><option value="care">Care & patience</option></select></label>
+<label>Preferred country<select id="qCountry"><option>USA</option><option>UAE</option><option>Australia</option></select></label>
+<label>Experience<select id="qExp"><option value="0">Beginner</option><option value="2">1–3 years</option><option value="5">4+ years</option></select></label>
+<button class="btn" id="quizBtn" type="button">Find My Best Jobs</button><div class="resultbox" id="quizResult">Your matched jobs will appear here.</div></div>
+
+<div class="tool-card" id="salaryCalc"><h3>💰 Salary Calculator</h3><p class="muted">Sample estimate by country, job and experience. Real salary depends on employer, city and visa.</p>
+<label>Country<select id="salCountry"><option value="US">USA (USD)</option><option value="AE">UAE (AED)</option><option value="AU">Australia (AUD)</option></select></label>
+<label>Job category<select id="salJob"></select></label>
+<label>Experience (years)<input id="salExp" type="number" min="0" max="40" value="2"></label>
+<label>Hours per week<input id="salHours" type="number" min="5" max="60" value="40"></label>
+<button class="btn" id="salBtn" type="button">Calculate Salary</button><div class="resultbox" id="salResult">Your estimate will appear here.</div></div>
+
+<div class="tool-card" id="cvBuilder"><h3>📄 CV Builder</h3><p class="muted">Make a clean CV and download it instantly. Then attach it to your email.</p>
+<label>Full name<input id="bName" placeholder="Your full name"></label>
+<label>Job title<input id="bTitle" placeholder="e.g. Restaurant Supervisor"></label>
+<label>Email<input id="bEmail" type="email" placeholder="you@example.com"></label>
+<label>Phone / WhatsApp<input id="bPhone" placeholder="+92 ..."></label>
+<label>Skills<textarea id="bSkills" rows="3" placeholder="Customer service, cash handling, teamwork"></textarea></label>
+<label>Experience<textarea id="bExp" rows="3" placeholder="2 years experience..."></textarea></label>
+<div class="share-row"><button class="btn" id="cvDownload" type="button">Download CV</button><button class="btn ghost" id="cvPreviewBtn" type="button">Preview</button></div>
+<div class="resultbox" id="cvPreview">CV preview will appear here.</div></div>
+
+<div class="tool-card" id="favorites"><h3>❤️ Saved Favorites</h3><p class="muted">Open any category and tap “Save Favorite”. Your list stays saved in this browser.</p><div id="favList"></div></div>
+
+<div class="tool-card" id="interviewTips"><h3>🎤 Interview Tips</h3><p class="resultbox" id="dailyTip"></p>
+<details class="tip"><summary>Before the interview</summary><p>Research the company, prepare your documents, dress neatly and arrive 10 minutes early.</p></details>
+<details class="tip"><summary>Common question: Tell me about yourself</summary><p>Give a 60-second answer: experience, strongest skill, and why you fit this job.</p></details>
+<details class="tip"><summary>Salary question</summary><p>Research the country range first, then give a polite range instead of one fixed number.</p></details>
+<details class="tip"><summary>After the interview</summary><p>Send a short thank-you email within 24 hours and mention one thing you liked about the role.</p></details></div>
+
+<div class="tool-card" id="shareBox"><h3>📲 Share All Over The Jobs</h3><p class="muted">Share this website with friends looking for business websites or jobs abroad.</p>
+<div class="share-row"><a class="btn" id="shareWa" target="_blank" rel="noopener" href="#">Share on WhatsApp</a><a class="btn ghost" id="shareEmail" href="#">Share by Email</a><button class="btn dark" id="copyLink" type="button">Copy Link</button></div>
+<p class="muted" id="copyMsg"></p></div>
+</div></section>
+
+<section class="block reveal" id="compareCountries"><div class="sec-head"><h2>🌍 Compare Countries</h2><p>Choose where to work or sell: USA, UAE or Australia.</p></div>
+<div class="panel" style="overflow-x:auto"><table class="compare"><tr><th>Feature</th><th>🇺🇸 USA</th><th>🇦🇪 UAE</th><th>🇦🇺 Australia</th></tr>
+<tr><td><b>Currency</b></td><td>USD ($)</td><td>AED</td><td>AUD (A$)</td></tr>
+<tr><td><b>Popular cities</b></td><td>New York, Houston, Los Angeles</td><td>Dubai, Abu Dhabi, Sharjah</td><td>Sydney, Melbourne, Brisbane</td></tr>
+<tr><td><b>Software price</b></td><td>$36 approx.</td><td>AED 131 approx.</td><td>A$54 approx.</td></tr>
+<tr><td><b>Strong demand</b></td><td>Healthcare, tech, logistics, hospitality</td><td>Hospitality, retail, construction, healthcare</td><td>Healthcare, trades, hospitality, aged care</td></tr>
+<tr><td><b>Original job pages</b></td><td><a target="_blank" rel="noopener" href="https://www.indeed.com/">Indeed USA ↗</a></td><td><a target="_blank" rel="noopener" href="https://www.bayt.com/en/uae/jobs/">Bayt UAE ↗</a></td><td><a target="_blank" rel="noopener" href="https://www.seek.com.au/jobs">SEEK Australia ↗</a></td></tr>
+</table><p class="muted">Visa rules change. Always check the official government website before applying or paying any agent.</p></div></section>
 <section class="block" id="jobsByCountry">
 <div class="sec-head"><h2>Jobs by Country</h2><p>Open the original official job pages below in a new tab and apply there directly. These are external websites; All Over The Jobs does not guarantee a job or a reply.</p></div>
 <div class="cols3">
@@ -325,4 +399,68 @@ var ab=document.getElementById('adminBox');
 if(ab){var d=document.createElement('div');d.innerHTML='<p class="muted">Replace payment QR with your own bank / JazzCash QR image:</p><input type="file" id="qrFile" accept="image/*">';ab.appendChild(d);
 d.querySelector('#qrFile').addEventListener('change',function(ev){var f=ev.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(){document.getElementById('qrImg').src=r.result;document.getElementById('qrImgModal').src=r.result;try{localStorage.setItem('aotj_qr',r.result)}catch(e){}alert('QR updated');};r.readAsDataURL(f);});}
 })();
-</script><!--/AOTJ-UPGRADE--></body></html>
+</script><!--/AOTJ-UPGRADE-->
+<script>
+/* AOTJ inventive tools */
+(function(){
+function $(id){return document.getElementById(id)} function safe(s){return String(s||'').replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+// Dark mode
+var darkBtn=document.createElement('button');darkBtn.type='button';darkBtn.className='dark-toggle';darkBtn.id='darkToggle';
+function setDark(on){document.body.classList.toggle('dark',on);darkBtn.textContent=on?'☀️ Light':'🌙 Dark';try{localStorage.setItem('aotj_dark',on?'1':'0')}catch(e){}}
+var nav=document.querySelector('.nav');if(nav)nav.appendChild(darkBtn);
+try{setDark(localStorage.getItem('aotj_dark')==='1')}catch(e){setDark(false)}
+darkBtn.addEventListener('click',function(){setDark(!document.body.classList.contains('dark'))});
+// Nav link
+var links=document.querySelector('.navlinks');if(links){var a=document.createElement('a');a.href='#smartTools';a.textContent='Smart Tools';links.appendChild(a)}
+// Trending
+var trending=['Clinic','Restaurant','Solar installer','Online store','Hotel and guest house','Car workshop','School','Salon and beauty parlour','CCTV installer','Real estate agency','Bakery','Gym'];
+var trendEl=$('trendingJobs');
+if(trendEl){trendEl.innerHTML=trending.map(function(n,i){return '<button type="button" class="trend-card" data-name="'+safe(n)+'"><span>🔥 Trending #'+(i+1)+'</span><b>'+safe(n)+'</b>Tap to open demo →</button>'}).join('');
+trendEl.querySelectorAll('.trend-card').forEach(function(b){b.addEventListener('click',function(){if(typeof unlocked!=='undefined'&&!unlocked){document.getElementById('purchase').scrollIntoView({behavior:'smooth'});alert('Please unlock first with your code after payment.');return}var x=DATA.find(function(d){return d.name===b.dataset.name});if(x)openDetail(x)})})}
+// Salary job options
+var salJob=$('salJob');if(salJob&&typeof DATA!=='undefined'){salJob.innerHTML=DATA.map(function(x){return '<option>'+safe(x.name)+'</option>'}).join('')}
+// Quiz
+var skillBoost={people:['Restaurant','Hotel and guest house','Real estate agency','Salon and beauty parlour'],hands:['Car workshop','Electrician service','Plumbing service','Tailor shop'],computer:['Online store','eCommerce store','Digital services agency','Computer shop'],creative:['Fashion','Interior designer','Photography studio','Boutique'],care:['Clinic','School','Pharmacy','Montessori and preschool']};
+$('quizBtn').addEventListener('click',function(){var g=$('qInterest').value,skill=$('qSkill').value,country=$('qCountry').value;
+var picks=[];(skillBoost[skill]||[]).forEach(function(n){var x=DATA.find(function(d){return d.name===n});if(x&&picks.indexOf(x)<0)picks.push(x)});
+DATA.filter(function(x){return x.group===g}).forEach(function(x){if(picks.length<3&&picks.indexOf(x)<0)picks.push(x)});
+picks=picks.slice(0,3);var score=88+Math.min(10,Number($('qExp').value)*2);
+$('quizResult').innerHTML='<b>Your match score: '+score+'%</b><br>Best jobs for you in '+safe(country)+':<ol>'+picks.map(function(x){return '<li><b>'+safe(x.name)+'</b> ('+safe(x.group)+')</li>'}).join('')+'</ol>'+(typeof jobLinksHTML==='function'?jobLinksHTML(picks[0].name):'');
+});
+// Salary calculator
+$('salBtn').addEventListener('click',function(){var c=$('salCountry').value,job=$('salJob').value,exp=Math.max(0,Number($('salExp').value)||0),hours=Math.max(5,Number($('salHours').value)||40);
+var base={US:{cur:'$',rate:18,pkr:280},AE:{cur:'AED ',rate:28,pkr:76},AU:{cur:'A$',rate:26,pkr:185}}[c];
+var premium=/clinic|doctor|dental|pharmacy|computer|software|solar|cctv|real estate|builder/i.test(job)?1.45:/restaurant|hotel|salon|gym|bakery|retail|store|shop/i.test(job)?1.12:1;
+var hourly=base.rate*premium*(1+Math.min(exp,15)*0.045);var monthly=hourly*hours*4.33;var yearly=monthly*12;
+function fmt(n){return base.cur+Math.round(n).toLocaleString()}
+$('salResult').innerHTML='<b>'+safe(job)+'</b><br>Estimated hourly: <b>'+fmt(hourly)+'</b><br>Monthly estimate: <b>'+fmt(monthly)+'</b><br>Yearly estimate: <b>'+fmt(yearly)+'</b><br>Approx. in PKR: <b>Rs '+Math.round(monthly*base.pkr).toLocaleString()+' / month</b><br><span class="muted">Sample estimate only — not a job or salary guarantee.</span>'});
+// CV builder
+function cvHTML(){return '<h1>'+safe($('bName').value||'Your Name')+'</h1><h3>'+safe($('bTitle').value||'Job Title')+'</h3><p>'+safe($('bEmail').value)+' · '+safe($('bPhone').value)+'</p><h3>Skills</h3><p>'+safe($('bSkills').value).replace(/\n/g,'<br>')+'</p><h3>Experience</h3><p>'+safe($('bExp').value).replace(/\n/g,'<br>')+'</p><p><i>CV made with All Over The Jobs</i></p>'}
+$('cvPreviewBtn').addEventListener('click',function(){$('cvPreview').innerHTML=cvHTML()});
+$('cvDownload').addEventListener('click',function(){var doc='<!DOCTYPE html><html><head><meta charset="utf-8"><title>CV</title><style>body{font-family:Arial,sans-serif;max-width:760px;margin:40px auto;line-height:1.6;color:#111827}h1{color:#b45309;margin-bottom:0}h3{border-bottom:2px solid #f5c518;padding-bottom:5px}</style></head><body>'+cvHTML()+'</body></html>';
+var blob=new Blob([doc],{type:'text/html'});var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='My-CV-All-Over-The-Jobs.html';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);$('cvPreview').innerHTML=cvHTML()+'<p><b>Downloaded.</b> Open it and print / save as PDF, then attach to your email.</p>'});
+// Favorites
+function getFavs(){try{return JSON.parse(localStorage.getItem('aotj_favs')||'[]')}catch(e){return[]}}
+function setFavs(f){try{localStorage.setItem('aotj_favs',JSON.stringify(f))}catch(e){}renderFavs()}
+function renderFavs(){var f=getFavs(),el=$('favList');if(!el)return;el.innerHTML=f.length?f.map(function(n){return '<div class="favitem"><b>❤️ '+safe(n)+'</b><span><button type="button" class="btn ghost favopen" data-n="'+safe(n)+'">Open</button> <button type="button" class="btn dark favdel" data-n="'+safe(n)+'">Remove</button></span></div>'}).join(''):'<p class="muted">No favorites yet.</p>';
+el.querySelectorAll('.favopen').forEach(function(b){b.addEventListener('click',function(){if(typeof unlocked!=='undefined'&&!unlocked){alert('Please unlock first.');return}var x=DATA.find(function(d){return d.name===b.dataset.n});if(x)openDetail(x)})});
+el.querySelectorAll('.favdel').forEach(function(b){b.addEventListener('click',function(){setFavs(getFavs().filter(function(n){return n!==b.dataset.n}))})})}
+renderFavs();
+// Add favorite + share buttons inside detail modal
+if(typeof openDetail==='function'){var prevOpen=openDetail;openDetail=function(x){prevOpen(x);var body=document.querySelector('#modalContent .modal-body');if(!body||!x)return;
+var div=document.createElement('div');var favs=getFavs(),isFav=favs.indexOf(x.name)>=0;
+div.innerHTML='<p><button type="button" class="btn" id="favToggle">'+(isFav?'❤️ Saved Favorite':'🤍 Save Favorite')+'</button> <a class="btn ghost" target="_blank" rel="noopener" href="https://wa.me/?text='+encodeURIComponent('All Over The Jobs — '+x.name+' website and jobs: '+location.href)+'">Share on WhatsApp</a></p>';
+body.appendChild(div);div.querySelector('#favToggle').addEventListener('click',function(){var f=getFavs();if(f.indexOf(x.name)>=0)f=f.filter(function(n){return n!==x.name});else f.push(x.name);setFavs(f);this.textContent=f.indexOf(x.name)>=0?'❤️ Saved Favorite':'🤍 Save Favorite'})}}
+// Interview daily tip
+var tips=['Smile, maintain eye contact, and answer with real examples.','Prepare 3 achievements with numbers: sales, customers, or time saved.','Ask one smart question at the end: “What does success look like in 90 days?”','Never pay an unknown agent before verifying the company and job offer.','Keep your CV to one page and match keywords from the job advert.'];
+$('dailyTip').innerHTML='<b>Tip of the day:</b> '+tips[new Date().getDate()%tips.length];
+// Share
+var shareText='All Over The Jobs — 85 business websites, jobs for USA, UAE & Australia, CV by email: ';
+$('shareWa').href='https://wa.me/?text='+encodeURIComponent(shareText+location.href);
+$('shareEmail').href='mailto:?subject='+encodeURIComponent('All Over The Jobs')+'&body='+encodeURIComponent(shareText+location.href);
+$('copyLink').addEventListener('click',function(){var done=function(){$('copyMsg').textContent='Link copied.'};if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(location.href).then(done,function(){$('copyMsg').textContent=location.href});else $('copyMsg').textContent=location.href});
+// Reveal animations
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)e.target.classList.add('show')})},{threshold:.08});document.querySelectorAll('.reveal').forEach(function(el){io.observe(el)})}else{document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('show')})}
+})();
+</script>
+</body></html>
